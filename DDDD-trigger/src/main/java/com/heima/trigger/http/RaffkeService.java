@@ -107,4 +107,15 @@ try {
             .build();
 }
     }
+
+    @PostMapping("task")
+    public Responce<RaffleResponseDTO>  test(@RequestBody String name){
+        log.info("测试连接{}",name);
+        return Responce.<RaffleResponseDTO>builder()
+                .code(ResponseCode.SUCCESS.getCode())
+                .info(ResponseCode.SUCCESS.getInfo())
+                .build();
+    }
+
+
 }
