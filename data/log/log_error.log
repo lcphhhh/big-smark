@@ -26155,3 +26155,5 @@ Caused by: org.redisson.client.WriteRedisConnectionException: Unable to write co
 	... 1 common frames omitted
 Caused by: io.netty.channel.StacklessClosedChannelException: null
 	at io.netty.channel.AbstractChannel$AbstractUnsafe.write(Object, ChannelPromise)(Unknown Source)
+24-11-18.20:35:16.818 [main            ] WARN  TableInfoHelper        - Can not find table primary key in Class: "com.heima.infrastructure.persistent.po.User".
+24-11-18.20:35:16.819 [main            ] WARN  DefaultSqlInjector     - class com.heima.infrastructure.persistent.po.User ,Not found @TableId annotation, Cannot use Mybatis-Plus 'xxById' Method.

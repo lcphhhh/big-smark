@@ -26178,3 +26178,32 @@ Caused by: org.redisson.client.WriteRedisConnectionException: Unable to write co
 	... 1 common frames omitted
 Caused by: io.netty.channel.StacklessClosedChannelException: null
 	at io.netty.channel.AbstractChannel$AbstractUnsafe.write(Object, ChannelPromise)(Unknown Source)
+24-11-18.20:34:52.235 [SpringApplicationShutdownHook] INFO  HikariDataSource       - HikariPool-1 - Shutdown initiated...
+24-11-18.20:34:52.817 [SpringApplicationShutdownHook] INFO  HikariDataSource       - HikariPool-1 - Shutdown completed.
+24-11-18.20:35:11.167 [main            ] INFO  Application            - Starting Application using Java 1.8.0_351 on LAPTOP-QQ0H7FT6 with PID 26944 (C:\Users\lcp\Desktop\Java\big-market\DDDD-app\target\classes started by lcp in C:\Users\lcp\Desktop\Java\big-market)
+24-11-18.20:35:11.173 [main            ] INFO  Application            - The following 1 profile is active: "dev"
+24-11-18.20:35:12.904 [main            ] INFO  RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+24-11-18.20:35:12.908 [main            ] INFO  RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+24-11-18.20:35:12.979 [main            ] INFO  RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 48 ms. Found 0 Redis repository interfaces.
+24-11-18.20:35:13.870 [main            ] INFO  TomcatWebServer        - Tomcat initialized with port(s): 8091 (http)
+24-11-18.20:35:13.884 [main            ] INFO  Http11NioProtocol      - Initializing ProtocolHandler ["http-nio-8091"]
+24-11-18.20:35:13.885 [main            ] INFO  StandardService        - Starting service [Tomcat]
+24-11-18.20:35:13.885 [main            ] INFO  StandardEngine         - Starting Servlet engine: [Apache Tomcat/9.0.75]
+24-11-18.20:35:14.304 [main            ] INFO  [/]                    - Initializing Spring embedded WebApplicationContext
+24-11-18.20:35:14.304 [main            ] INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 3020 ms
+24-11-18.20:35:15.526 [main            ] INFO  Version                - Redisson 3.23.4
+24-11-18.20:35:16.213 [redisson-netty-2-6] INFO  MasterPubSubConnectionPool - 1 connections initialized for 117.72.81.41/117.72.81.41:16379
+24-11-18.20:35:16.653 [redisson-netty-2-13] INFO  MasterConnectionPool   - 5 connections initialized for 117.72.81.41/117.72.81.41:16379
+24-11-18.20:35:16.818 [main            ] WARN  TableInfoHelper        - Can not find table primary key in Class: "com.heima.infrastructure.persistent.po.User".
+24-11-18.20:35:16.819 [main            ] WARN  DefaultSqlInjector     - class com.heima.infrastructure.persistent.po.User ,Not found @TableId annotation, Cannot use Mybatis-Plus 'xxById' Method.
+24-11-18.20:35:17.927 [main            ] INFO  EndpointLinksResolver  - Exposing 1 endpoint(s) beneath base path '/actuator'
+24-11-18.20:35:17.971 [main            ] INFO  Http11NioProtocol      - Starting ProtocolHandler ["http-nio-8091"]
+24-11-18.20:35:17.992 [main            ] INFO  TomcatWebServer        - Tomcat started on port(s): 8091 (http) with context path ''
+24-11-18.20:35:18.014 [main            ] INFO  Application            - Started Application in 8.028 seconds (JVM running for 9.477)
+24-11-18.20:35:19.238 [RMI TCP Connection(4)-172.26.93.114] INFO  [/]                    - Initializing Spring DispatcherServlet 'dispatcherServlet'
+24-11-18.20:35:19.238 [RMI TCP Connection(4)-172.26.93.114] INFO  DispatcherServlet      - Initializing Servlet 'dispatcherServlet'
+24-11-18.20:35:19.243 [RMI TCP Connection(4)-172.26.93.114] INFO  DispatcherServlet      - Completed initialization in 5 ms
+24-11-18.20:35:19.259 [RMI TCP Connection(5)-172.26.93.114] INFO  HikariDataSource       - HikariPool-1 - Starting...
+24-11-18.20:35:21.424 [RMI TCP Connection(5)-172.26.93.114] INFO  HikariDataSource       - HikariPool-1 - Start completed.
+24-11-18.21:34:59.198 [SpringApplicationShutdownHook] INFO  HikariDataSource       - HikariPool-1 - Shutdown initiated...
+24-11-18.21:35:10.001 [SpringApplicationShutdownHook] INFO  HikariDataSource       - HikariPool-1 - Shutdown completed.
