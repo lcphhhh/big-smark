@@ -28,21 +28,23 @@ public class DecisionTreeEngine {
             ILogicTree iLogicTree = treeNodeGroup.get(nextNode);
             DefaultTreeFactory.TreeActionEntry treeActionEntry = iLogicTree.logic(userId, strategyId, awardId);
             strategyAwardVO=treeActionEntry.getStrategyAwardVO();
-            if (treeNodeLineVOList.size()>0) {
-                for(RuleTreeNodeLineVO treeNodeLineVO : treeNodeLineVOList){
-                    //如果得到的结果是放行，则找到连线中等于放行的下一个节点
-                    if(decisionLogic(treeNodeLineVO,treeActionEntry)){
-                        nextNode=treeNodeLineVO.getRuleNodeTo();
-                    }
-                }
-            }
-            else {
-                nextNode=null;
-            }
-
+            nextNode = NextNode(treeNodeLineVOList, treeActionEntry);
         }
         return strategyAwardVO;
     }
+
+   public String NextNode(List<RuleTreeNodeLineVO> treeNodeLineVOList,DefaultTreeFactory.TreeActionEntry treeActionEntry){
+        if (treeNodeLineVOList.size()>0) {
+           for(RuleTreeNodeLineVO treeNodeLineVO : treeNodeLineVOList){
+               //如果得到的结果是放行，则找到连线中等于放行的下一个节点
+               if(decisionLogic(treeNodeLineVO,treeActionEntry)){
+                 return treeNodeLineVO.getRuleNodeTo();
+               }
+           }
+       }
+      return null;
+   }
+
     public  boolean decisionLogic(RuleTreeNodeLineVO treeNodeLineVO,DefaultTreeFactory.TreeActionEntry treeActionEntry){
         switch (treeNodeLineVO.getRuleLimitType()){
             case EQUAL:

@@ -31,7 +31,7 @@ public class ReffleTask {
     @Test
     public void task(){
         RaffleFatorEntry fatorEntry2=RaffleFatorEntry.builder().sore(6000L).strategyId(100001L).userId("user007").build();
-        for(int i=0;i<1000;i++){
+        for(int i=0;i<100;i++){
             RaffleAwardEntry raffleAwardEntry2 = raffle.performRaffle(fatorEntry2);
             log.info("奖品id为{}",raffleAwardEntry2.getAwardId());
         }

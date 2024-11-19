@@ -165,7 +165,7 @@ public class StrategyrepositoryImp implements IStrategyrepository {
 
         List<RuleTreeNodeLine> ruleTreeNodeLines = ruleTreeNodeLineDAO.selectList(null);
         List<RuleTreeNode> ruleTreeNodes = ruleTreeNodeDAO.selectList(null);
-        RuleTree ruleTree = ruleTreeDAO.selectOne(null);
+        RuleTree ruleTree = ruleTreeDAO.selectList(null).get(0);
         Map<String, RuleTreeNodeVO> ruleTreeNodeVOMap=new HashMap<>();
         for(RuleTreeNode ruleTreeNode:ruleTreeNodes){
             List<RuleTreeNodeLineVO> ruleTreeNodeLineVOList=new ArrayList<>();

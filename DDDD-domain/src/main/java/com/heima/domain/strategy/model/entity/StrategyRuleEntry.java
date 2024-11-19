@@ -53,9 +53,11 @@ public class StrategyRuleEntry {
         List<String> RuleBackList = new ArrayList<>();
         String awardId=ruleValue.split(":")[0];
         String[] split = ruleValue.split(":")[1].split(",");
+
         for(String ruleBack:split){
             RuleBackList.add(ruleBack);
         }
+
         return RuleBackList;
     }
 
