@@ -4,6 +4,7 @@ package com.heima.infrastructure.persistent.dao;
 
 import cn.bugstack.middleware.db.router.annotation.DBRouter;
 import cn.bugstack.middleware.db.router.annotation.DBRouterStrategy;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.heima.infrastructure.persistent.po.RaffleActivityOrder;
 import org.apache.ibatis.annotations.Mapper;
 
@@ -16,7 +17,7 @@ import java.util.List;
  */
 @Mapper
 @DBRouterStrategy(splitTable = true)
-public interface IRaffleActivityOrderDao {
+public interface IRaffleActivityOrderDao  {
 
     @DBRouter(key = "userId")
     void insert(RaffleActivityOrder raffleActivityOrder);

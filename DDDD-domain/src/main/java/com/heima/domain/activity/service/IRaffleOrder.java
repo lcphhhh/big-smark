@@ -3,6 +3,7 @@ package com.heima.domain.activity.service;
 
 import com.heima.domain.activity.model.entity.ActivityOrderEntity;
 import com.heima.domain.activity.model.entity.ActivityShopCartEntity;
+import com.heima.domain.activity.model.entity.SkuRechargeEntity;
 
 /**
  * @author Fuzhengwei bugstack.cn @小傅哥
@@ -19,4 +20,7 @@ public interface IRaffleOrder {
      */
     ActivityOrderEntity createRaffleActivityOrder(ActivityShopCartEntity activityShopCartEntity);
 
+
+
+    String createSkuRechargeOrder(SkuRechargeEntity skuRechargeEntity);
 }
