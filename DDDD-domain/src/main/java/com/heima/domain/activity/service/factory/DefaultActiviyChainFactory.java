@@ -4,18 +4,19 @@ import com.heima.domain.activity.service.rule.IActionChain;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.util.Map;
 
-@Component
+@Service
 public class DefaultActiviyChainFactory {
 
     private final IActionChain actionChain;
 
     public DefaultActiviyChainFactory(Map<String , IActionChain> actionChains) {
 
-      actionChain= actionChains.get(ActionModel.activity_base_action);
-      actionChain.appendNext(actionChains.get(ActionModel.activity_sku_stock_action));
+      actionChain= actionChains.get(ActionModel.activity_base_action.code);
+      actionChain.appendNext(actionChains.get(ActionModel.activity_sku_stock_action.code));
 
     }
 
@@ -23,7 +24,7 @@ public class DefaultActiviyChainFactory {
         return this.actionChain;
     }
 
-
+    @Getter
     @AllArgsConstructor
     public enum ActionModel {
 

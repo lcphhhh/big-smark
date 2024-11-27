@@ -5,6 +5,7 @@ import com.heima.domain.activity.model.aggregate.CreateOrderAggregate;
 import com.heima.domain.activity.model.entity.*;
 import com.heima.domain.activity.model.valobj.OrderStateVO;
 import com.heima.domain.activity.repository.IActivityRepository;
+import com.heima.domain.activity.service.factory.DefaultActiviyChainFactory;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.stereotype.Service;
 
@@ -18,10 +19,8 @@ import java.util.Date;
 @Service
 public class RaffleActivityService extends AbstractRaffleActivity {
 
-
-
-    public RaffleActivityService(IActivityRepository activityRepository) {
-        super(activityRepository);
+    public RaffleActivityService(IActivityRepository activityRepository, DefaultActiviyChainFactory defaultActiviyChainFactory) {
+        super(activityRepository, defaultActiviyChainFactory);
     }
 
     @Override

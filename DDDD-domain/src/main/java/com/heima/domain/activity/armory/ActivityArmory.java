@@ -2,9 +2,10 @@ package com.heima.domain.activity.armory;
 
 import com.heima.domain.activity.model.entity.ActivitySkuEntity;
 import com.heima.domain.activity.repository.IActivityRepository;
+import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;
-
+@Component
 public class ActivityArmory implements IActivityArmory {
 
     @Resource

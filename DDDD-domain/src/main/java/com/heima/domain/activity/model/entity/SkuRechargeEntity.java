@@ -1,5 +1,6 @@
 package com.heima.domain.activity.model.entity;
 
+import lombok.Builder;
 import lombok.Data;
 
 /**
@@ -7,6 +8,7 @@ import lombok.Data;
  * @description 活动商品充值实体对象
  * @create 2024-03-23 09:11
  */
+@Builder
 @Data
 public class SkuRechargeEntity {
 

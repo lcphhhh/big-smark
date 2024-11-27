@@ -19,11 +19,14 @@ import lombok.extern.slf4j.Slf4j;
 import org.checkerframework.checker.units.qual.A;
 import org.redisson.api.RBlockingQueue;
 import org.redisson.api.RDelayedQueue;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.support.TransactionTemplate;
 
 import javax.annotation.Resource;
+import java.util.Date;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -50,6 +53,8 @@ public class ActivityRepository implements IActivityRepository {
     private IRaffleActivityOrderDao raffleActivityOrderDao;
     @Resource
     private IDBRouterStrategy dbRouter;
+    @Autowired
+    private RabbitTemplate rabbitTemplate;
 
     @Override
     public ActivitySkuEntity queryActivitySku(Long sku) {
@@ -174,25 +179,55 @@ public class ActivityRepository implements IActivityRepository {
      * @param sku
      */
     @Override
-    public Boolean stockSkuCount(Long sku) {
+    public Boolean stockSkuCount(Long sku, Date endDateTime) {
         String cacheKey=Constants.RedisKey.ACTIVITY_SKU_COUNT_KEY+"_"+sku;
         //逐一递减缓存
         long surplus = redisService.decr(cacheKey);
         if (surplus == 0) {
             // 1.发送mq清空延迟队列
-
-            // 2.更新数据库sku库存为0
-            UpdateWrapper<RaffleActivitySku> updateWrapper=new UpdateWrapper<RaffleActivitySku>()
-                    .setSql("stock_count_surplus=0")
-                    .in("sku",sku);
-            raffleActivitySkuDao.update(updateWrapper);
+            // 队列名称
+            String queueName = "simple.queues";
+            // 发送消息
+            rabbitTemplate.convertAndSend(queueName, sku);
+            return true;
         };
         if (surplus < 0) {
             redisService.setValue(cacheKey,0);
             return false;
         };
+        // 1. 按照cacheKey decr 后的值，如 99、98、97 和 key 组成为库存锁的key进行使用。
+        // 2. 加锁为了兜底，如果后续有恢复库存，手动处理等【运营是人来操作，会有这种情况发放，系统要做防护】，也不会超卖。因为所有的可用库存key，都被加锁了。
+        // 3. 设置加锁时间为活动到期 + 延迟1天
+        String lockKey = cacheKey + Constants.UNDERLINE + surplus;
+        long expireMillis = endDateTime.getTime() - System.currentTimeMillis() + TimeUnit.DAYS.toMillis(1);
+        Boolean lock = redisService.setNx(lockKey, expireMillis, TimeUnit.MILLISECONDS);
+        if (!lock) {
+            log.info("活动sku库存加锁失败 {}", lockKey);
+        }
+        return lock;
+
+    }
+
+    /**
+     * 清空库存
+     * @param sku
+     * @return
+     */
+    public Boolean clearSkuCount(Long sku){
+        // 2.更新数据库sku库存为0
+        UpdateWrapper<RaffleActivitySku> updateWrapper=new UpdateWrapper<RaffleActivitySku>()
+                .setSql("stock_count_surplus=0")
+                .in("sku",sku);
+        raffleActivitySkuDao.update(updateWrapper);
         return true;
     }
+
+    public void clearQueue(Long sku){
+        String cacheKey = Constants.RedisKey.ACTIVITY_SKU_COUNT_KEY+"_"+sku;
+        RBlockingQueue<Long> destinationQueue = redisService.getBlockingQueue(cacheKey);
+        destinationQueue.clear();
+    }
+
     /**
      * 发送延迟队列
      * @param sku

@@ -19,10 +19,9 @@ public class ActivitySkuStockActionChain extends AbstractActionChain {
     @Override
     public Boolean action(ActivitySkuEntity activitySkuEntity, ActivityEntity activityEntity, ActivityCountEntity activityCountEntity) {
         // 1. 扣减缓存
-        Boolean status = activityRepository.stockSkuCount(activitySkuEntity.getSku());
+        Boolean status = activityRepository.stockSkuCount(activitySkuEntity.getSku(),activityEntity.getEndDateTime());
         // 2. 发送延迟队列扣减库存
         activityRepository.sendDelayQueue(activitySkuEntity.getSku());
-
         return status;
     }
 }

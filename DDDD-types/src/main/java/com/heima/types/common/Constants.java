@@ -3,6 +3,7 @@ package com.heima.types.common;
 public class Constants {
 
     public final static String SPLIT = ",";
+    public final static String UNDERLINE = "_";
     public static class RedisKey {
         public static String STRATEGY_AWARD_KEY = "big_market_strategy_award_key_";
         public static String STRATEGY_AWARD_LIST_KEY = "big_market_strategy_award_list_key_";

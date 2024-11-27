@@ -116,3 +116,10 @@ market:
     user-token-name: authentication
     user-secret-key: itheima
     user-ttl: 7200000
+spring:
+  rabbitmq:
+    host: 117.72.81.41 # 你的虚拟机IP
+    port: 5672 # 端口
+    virtual-host: /bigmarket # 虚拟主机
+    username: admin # 用户名
+    password: 123456 # 密码

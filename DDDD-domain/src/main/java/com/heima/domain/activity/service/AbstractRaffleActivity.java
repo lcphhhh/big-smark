@@ -13,6 +13,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import javax.annotation.Resource;
+
 /**
  * @author Fuzhengwei bugstack.cn @小傅哥
  * @description 抽奖活动抽象类，定义标准的流程
@@ -21,28 +23,17 @@ import org.springframework.beans.factory.annotation.Autowired;
 @Slf4j
 public abstract class AbstractRaffleActivity implements IRaffleOrder {
 
-    protected IActivityRepository activityRepository;
-    @Autowired
-    private DefaultActiviyChainFactory defaultActiviyChainFactory;
 
-    public AbstractRaffleActivity(IActivityRepository activityRepository) {
+    protected IActivityRepository activityRepository;
+
+    protected DefaultActiviyChainFactory defaultActiviyChainFactory;
+
+    public AbstractRaffleActivity(IActivityRepository activityRepository, DefaultActiviyChainFactory defaultActiviyChainFactory) {
         this.activityRepository = activityRepository;
+        this.defaultActiviyChainFactory = defaultActiviyChainFactory;
     }
 
     @Override
-    public ActivityOrderEntity createRaffleActivityOrder(ActivityShopCartEntity activityShopCartEntity) {
-        // 1. 通过sku查询活动信息
-        ActivitySkuEntity activitySkuEntity = activityRepository.queryActivitySku(activityShopCartEntity.getSku());
-        // 2. 查询活动信息
-        ActivityEntity activityEntity = activityRepository.queryRaffleActivityByActivityId(activitySkuEntity.getActivityId());
-        // 3. 查询次数信息（用户在活动上可参与的次数）
-        ActivityCountEntity activityCountEntity = activityRepository.queryRaffleActivityCountByActivityCountId(activitySkuEntity.getActivityCountId());
-
-        log.info("查询结果：{} {} {}", JSON.toJSONString(activitySkuEntity), JSON.toJSONString(activityEntity), JSON.toJSONString(activityCountEntity));
-
-        return ActivityOrderEntity.builder().build();
-    }
-
     public String createSkuRechargeOrder(SkuRechargeEntity skuRechargeEntity){
        // 1.校验参数
         String userId = skuRechargeEntity.getUserId();

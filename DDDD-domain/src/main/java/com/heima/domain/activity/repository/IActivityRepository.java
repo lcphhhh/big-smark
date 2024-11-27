@@ -6,6 +6,8 @@ import com.heima.domain.activity.model.entity.ActivityCountEntity;
 import com.heima.domain.activity.model.entity.ActivityEntity;
 import com.heima.domain.activity.model.entity.ActivitySkuEntity;
 
+import java.util.Date;
+
 /**
  * @author Fuzhengwei bugstack.cn @小傅哥
  * @description 活动仓储接口
@@ -32,7 +34,20 @@ public interface IActivityRepository {
      * 扣减sku缓存
      * @param sku
      */
-    Boolean stockSkuCount(Long sku);
+    Boolean stockSkuCount(Long sku, Date endDateTime);
+
+    /**
+     * 清空库存
+     * @param sku
+     * @return
+     */
+     Boolean clearSkuCount(Long sku);
+
+    /**
+     * 清空缓存队列
+     * @param sku
+     */
+     void clearQueue(Long sku);
 
     /**
      * 发送延迟队列
